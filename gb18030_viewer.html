@@ -53,25 +53,25 @@ canvas{border:1px solid rgba(255,255,255,.08)}
         <button id="btnExample">示例：生僻字</button>
       </div>
       <div id="glyphrow" class="glyphrow"></div>
-      <p class="note" style="margin-top:14px">左侧为新字库，右侧为原厂 GB2312 字库。<b>垚</b> 是 GBK 扩展字，原厂字库无对应字位，因此显示为空。</p>
+      <p class="note" style="margin-top:14px">左侧为新字库，右侧为原厂字库（GB2312 兼容槽位）。<b>垚</b> 是 GBK 扩展字，原厂字库无对应字位，右侧留空并标注“原厂无字位”。</p>
     </div>
     <div class="card">
       <h2><i style="background:var(--pu);box-shadow:0 0 14px var(--pu)"></i>压缩与容量</h2>
       <div class="stats">
         <div class="stat"><div class="k">候选字符</div><div class="v cy" id="sCand">–</div></div>
         <div class="stat"><div class="k">实际字形</div><div class="v pu" id="sGlyphs">–</div></div>
-        <div class="stat"><div class="k">裸字模 32B/字</div><div class="v" id="sRaw">–</div></div>
-        <div class="stat"><div class="k">压缩字模数据</div><div class="v or" id="sData">–</div></div>
-        <div class="stat"><div class="k">索引 + 偏移 + 基准</div><div class="v" id="sIndex">–</div></div>
-        <div class="stat"><div class="k">总镜像</div><div class="v cy" id="sTotal">–</div></div>
+        <div class="stat"><div class="k">未压缩点阵 32B/字</div><div class="v" id="sRaw">–</div></div>
+        <div class="stat"><div class="k">压缩字形数据区</div><div class="v or" id="sData">–</div></div>
+        <div class="stat"><div class="k">索引 + 表项（含检查点）</div><div class="v" id="sIndex">–</div></div>
+        <div class="stat"><div class="k">整包镜像</div><div class="v cy" id="sTotal">–</div></div>
       </div>
-      <div class="barwrap"><div class="note">字模本体压缩率</div><div class="bar"><i id="barComp" style="width:0"></i></div><div class="note" id="compText">–</div></div>
+      <div class="barwrap"><div class="note">字形数据区压缩率</div><div class="bar"><i id="barComp" style="width:0"></i></div><div class="note" id="compText">–</div></div>
       <div class="barwrap"><div class="note">可用 NOR 占用</div><div class="bar"><i id="barSpace" style="width:0;background:linear-gradient(90deg,var(--or),var(--rd))"></i></div><div class="note" id="spaceText">–</div></div>
       <div class="tech">
         <div><b>零字节掩模</b>32 bit mask，只存非零字节</div>
-        <div><b>基准差分 XOR</b>256 基准字，逐行 XOR</div>
-        <div><b>变长记录 + 偏移表</b>随机访问，无需解压全库</div>
-        <div><b>二分索引</b>4B key + u16 字形号</div>
+        <div><b>基准差分 XOR</b>4096 基准字，逐行 XOR</div>
+        <div><b>变长记录 + 长度/检查点表</b>随机访问，无需解压全库</div>
+        <div><b>二分索引</b>v3 为 4B key，字形号=索引位置</div>
       </div>
       <div style="margin-top:16px"><div class="note">记录长度分布（字节）</div><canvas id="hist" width="640" height="150" style="width:100%;height:150px;margin-top:8px"></canvas></div>
     </div>
@@ -113,7 +113,7 @@ function renderText(){const row=$('glyphrow');row.innerHTML='';const text=$('tex
 function showDecomposition(idx){const rec=decodeRecord(idx);const baseRows=rec.base===0xffff?new Array(16).fill(0):rowsFrom32(glyph32(u16(H.baseOff+rec.base*2)));const delta=rec.rows.map((v,i)=>v^baseRows[i]);drawRows($('decBase'),baseRows,16,false,'#38e8c8');drawRows($('decDelta'),delta,16,false,'#ffb454');drawRows($('decResult'),rec.rows,16,false,'#9d7bff');$('decInfo').innerHTML=`字形号 <b>${idx}</b> · 基准 <b>${rec.base===0xffff?'绝对字形':rec.base}</b> · 非零字节 <b>${rec.n}/32</b> · 记录长度 <b>${6+rec.n} B</b><br>先按 byte_mask 还原 16 行字，再与基准字 XOR 得到最终点阵。`}
 function histogram(){const lens=[];if(H.version>=3){for(let i=0;i<H.glyphs;i++)lens.push(dv.getUint8(H.offsetOff+i))}else{for(let i=0;i<H.glyphs-1;i++)lens.push(u32(H.offsetOff+(i+1)*4)-u32(H.offsetOff+i*4));lens.push(H.dataLen-u32(H.offsetOff+(H.glyphs-1)*4))}const max=Math.max(...lens),bins=new Array(max+1).fill(0);lens.forEach(v=>bins[v]++);const cv=$('hist'),ctx=cv.getContext('2d'),w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,.03)';ctx.fillRect(0,0,w,h);const pad=28,bw=(w-pad*2)/(max+1),mx=Math.max(...bins);ctx.fillStyle='#38e8c8';for(let i=0;i<=max;i++){const bh=(bins[i]/mx)*(h-40);ctx.fillRect(pad+i*bw,h-20-bh,Math.max(1,bw-1),bh)}ctx.fillStyle='#93a2bd';ctx.font='11px sans-serif';ctx.fillText('0',pad,h-5);ctx.fillText(max+' B',w-45,h-5);ctx.fillText('平均 '+(lens.reduce((a,b)=>a+b,0)/lens.length).toFixed(1)+' B',8,14)}
 function gallery(){const g=$('gallery');const step=Math.floor(map.length/160);for(let i=0;i<map.length&&g.children.length<160;i+=step){const cp=map[i][0],key=keyOf(map[i][1]),gi=glyphIndex(key);if(gi<0)continue;const d=document.createElement('div');d.className='gitem';const cv=document.createElement('canvas');drawRows(cv,rowsFrom32(glyph32(gi)),2,false,'#38e8c8');d.appendChild(cv);const s=document.createElement('small');s.textContent=String.fromCodePoint(cp);d.appendChild(s);d.onclick=()=>{selected=gi;showDecomposition(gi);$('text').value=String.fromCodePoint(cp);renderText()};g.appendChild(d)}}
-async function init(){const [bf,mf,sf]=await Promise.all([fetch('gb18030_l1_font.bin').then(r=>r.arrayBuffer()),fetch('charset_map.json').then(r=>r.json()),fetch('stock_font.bin').then(r=>r.arrayBuffer())]);blob=new Uint8Array(bf);dv=new DataView(bf);map=mf;stock=new Uint8Array(sf);charToCode=new Map(map.map(x=>[x[0],x[1]]));H={version:u32(8),candidates:u32(12),glyphs:u32(16),indexOff:u32(20),dataOff:u32(24),baseCount:u32(28),fontBase:u32(32),dataLen:u32(44),baseOff:u32(52),offsetOff:u32(56),indexStride:u32(8)>=2?u32(60):6,ckptOff:u32(8)>=3?u32(64):0,ckptInterval:u32(8)>=3?u32(68):128};const raw=H.glyphs*32,idxAll=H.dataOff-H.baseOff,total=blob.length;$('bGlyphs').textContent=fmt(H.glyphs);$('bSize').textContent=(total/1024).toFixed(1)+' KiB';$('sCand').textContent=fmt(H.candidates);$('sGlyphs').textContent=fmt(H.glyphs);$('sRaw').textContent=(raw/1024).toFixed(1)+' KiB';$('sData').textContent=(H.dataLen/1024).toFixed(1)+' KiB';$('sIndex').textContent=(idxAll/1024).toFixed(1)+' KiB';$('sTotal').textContent=(total/1024).toFixed(1)+' KiB';$('barComp').style.width=(100*(1-H.dataLen/raw)).toFixed(1)+'%';$('compText').textContent=`字模本体压缩 ${(100*(1-H.dataLen/raw)).toFixed(1)}%，但随机索引占 ${(idxAll/1024).toFixed(1)} KiB，整包比裸字模大 ${(100*(total/raw-1)).toFixed(1)}%`;const used=total/AVAIL*100;$('barSpace').style.width=used.toFixed(1)+'%';$('spaceText').textContent=`占用 0x0A6000–0x${(FONT_BASE+total).toString(16).toUpperCase()}，剩余 ${((AVAIL-total)/1024).toFixed(1)} KiB`;histogram();renderText();gallery();showDecomposition(0);$('loading').style.display='none';$('app').style.display='block'}
+async function init(){const [bf,mf,sf]=await Promise.all([fetch('gb18030_l1_font.bin').then(r=>r.arrayBuffer()),fetch('charset_map.json').then(r=>r.json()),fetch('stock_font.bin').then(r=>r.arrayBuffer())]);blob=new Uint8Array(bf);dv=new DataView(bf);map=mf;stock=new Uint8Array(sf);charToCode=new Map(map.map(x=>[x[0],x[1]]));H={version:u32(8),candidates:u32(12),glyphs:u32(16),indexOff:u32(20),dataOff:u32(24),baseCount:u32(28),fontBase:u32(32),dataLen:u32(44),baseOff:u32(52),offsetOff:u32(56),indexStride:u32(8)>=2?u32(60):6,ckptOff:u32(8)>=3?u32(64):0,ckptInterval:u32(8)>=3?u32(68):128};const raw=H.glyphs*32,idxAll=H.dataOff-H.baseOff,total=blob.length;$('bGlyphs').textContent=fmt(H.glyphs);$('bSize').textContent=(total/1024).toFixed(1)+' KiB';$('sCand').textContent=fmt(H.candidates);$('sGlyphs').textContent=fmt(H.glyphs);$('sRaw').textContent=(raw/1024).toFixed(1)+' KiB';$('sData').textContent=(H.dataLen/1024).toFixed(1)+' KiB';$('sIndex').textContent=(idxAll/1024).toFixed(1)+' KiB';$('sTotal').textContent=(total/1024).toFixed(1)+' KiB';$('barComp').style.width=(100*(1-H.dataLen/raw)).toFixed(1)+'%';$('compText').textContent=`字形数据区压缩 ${(100*(1-H.dataLen/raw)).toFixed(1)}%，索引/表项占 ${(idxAll/1024).toFixed(1)} KiB，整包较未压缩点阵小 ${(100*(1-total/raw)).toFixed(1)}%`;const used=total/AVAIL*100;$('barSpace').style.width=used.toFixed(1)+'%';$('spaceText').textContent=`占用 0x0A6000–0x${(FONT_BASE+total).toString(16).toUpperCase()}，剩余 ${((AVAIL-total)/1024).toFixed(1)} KiB`;histogram();renderText();gallery();showDecomposition(0);$('loading').style.display='none';$('app').style.display='block'}
 $('text').addEventListener('input',renderText);$('btnScale').onclick=()=>{scale=scale===4?6:4;$('btnScale').textContent='像素放大 ×'+scale;renderText()};$('btnGrid').onclick=()=>{grid=!grid;$('btnGrid').classList.toggle('on',grid);renderText()};$('btnExample').onclick=()=>{$('text').value='㐀䶮龘靐 垚 麤';renderText()};init().catch(e=>{$('loading').textContent='加载失败：'+e.message});
 </script>
 </body>
