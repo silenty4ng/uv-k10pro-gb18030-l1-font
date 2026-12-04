@@ -1,0 +1,90 @@
+GB18030-2022 L1 严格实现 + 原厂超集字库 交付说明
+==================================================
+
+一、生成结果
+------------
+基字体: GNU Unifont 17.0.02（unifont.otf，16x16 原生点阵，纯二值无抗锯齿）
+目标字符集: GB18030-2022 实现级别 1（严格按标准）+ 原厂全部槽位（保证超集）
+  A. 严格 L1 部分（28,572 键）：单字节 94 ASCII（0x21-0x7E，无空格）+ 双字节全部 + 四字节 CJK 基本区/扩充A
+  B. 原厂兼容部分（687 键）：AAxx-AFxx PUA、保留槽位、D7FA-D7FE 等
+总字形: 29,259（完整覆盖，零缺失）
+字源分布: 原厂 ASCII 94 / Unifont 28,478 / 原厂兼容 687
+
+渲染: Unifont 16px 纯二值点阵，边缘折叠使上下左右各留 1px 空白，不丢笔画。
+      已验证全部 29,259 字形四周均无墨点。
+
+输出文件: gb18030_l1_font.bin
+大小: 765,156 B = 747.2 KiB
+烧写地址: 0x0A6000
+结束地址: 0x160CE4（不含）
+可用区上限: 0x1FF000，安全余量 647,964 B
+禁止覆盖: 0x1FF000-0x1FF067（启动读取 104 B）
+
+二、二进制格式（版本 3）
+------------------------
+头 80 B（前 64B 与 v2 兼容）:
+  +0x00 magic "GB18030F"
+  +0x08 version=3, candidates=28572, glyphs=29259, index_off, data_off, base_count=4096
+  +0x20 font_base=0x0A6000
+  +0x24 ink_w=16, ink_h=16
+  +0x28 off_x=0, off_y=0
+  +0x2C data_len
+  +0x30 base_count2
+  +0x34 base_off
+  +0x38 offset_off   → v3 指向长度表
+  +0x3C index_stride=4
+  +0x40 ckpt_off     → v3 检查点表（u32 绝对偏移）
+  +0x44 ckpt_interval=128
+
+区域:
+  base_table  4096 × u16  glyph index
+  length_table glyphs × u8  每条记录长度（v3，取代 v2 的 4B 偏移表）
+  ckpt_table   ceil(glyphs/128) × u32  检查点绝对偏移
+  index        glyphs × 4B key，按 key 排序；字形号 = 索引位置
+  data         变长压缩字形记录
+
+随机访问:
+  v3: 读 ckpt_table[idx/128] 得基准偏移，累加 length_table 区间到 idx。
+      平均约 64 次加法、1 次 NOR 批量读取（≤128B），无需解压全库。
+  v1/v2: 直接读 4B 偏移（解码器兼容）。
+
+字形记录:
+  u16 base_index (0xFFFF = 绝对字形)
+  u32 byte_mask  (32 bit，标记 16×2 字节中哪些非零)
+  n × u8         仅存非零字节
+
+压缩优化:
+  - 基准字 4,096 个，k-means medoid 迭代（9 轮收敛），非零字节数距离
+  - 索引表 4B/key（字形号 = 位置）
+  - v3 长度表 1B/字 + 检查点表，省 86,848 B
+  - 整包演进：1,083,364 B → 910,291 B（基准字）→ 852,015 B（索引）
+    → 765,167 B（长度表），累计节省 318,197 B（-29.4%）
+
+三、验证
+--------
+verify_gb18030_font_unifont.py 结果（第 3 参数传 GB18030-2022.txt）:
+  - 全部 29,259 个字形均可解压
+  - 随机 300 个字逐像素一致 (300/300)
+  - 总墨点位数 2,248,518
+check_margin.py: 上/下/左/右外圈有墨字数 = 0/0/0/0
+check_superset.py: 8,272/8,272 覆盖，缺 0
+check_superset2.py: 7,999/7,999 覆盖，缺 0
+
+四、固件接入
+------------
+gb18030_font.c 已支持 v1/v2/v3，自动按版本选择偏移访问方式。
+提供 gb_font_init / gb18030_key / gb_glyph_index / gb_glyph_load。
+建议保留 GB2312 快路径；4 字节 GB18030 字符占 4B，16B 信道名最多 4 个汉字。
+
+五、文件清单
+------------
+gb18030_l1_font.bin               可烧写字库（v3，29,259 字形，94 ASCII 无空格，四周留 1px）
+unifont.otf                       GNU Unifont 字体源文件
+stock_font.bin                    原厂字模（ASCII/兼容字形来源）
+gb18030_font.c                    固件侧解码器（v1/v2/v3）
+build_gb18030_font_unifont.py     生成脚本（可复现）
+verify_gb18030_font_unifont.py    验证脚本
+check_margin.py                   四周留白检查
+check_superset.py / check_superset2.py  原厂超集检查
+charset_map.json（29,259 条）/ GB18030-2022.txt / gb18030_viewer.html
+gb18030_delivery.txt / strict_l1_manifest.txt / build_log.txt

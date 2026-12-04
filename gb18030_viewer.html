@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UV-K10 Pro · GB18030 L1 + 原厂超集字库 v3</title>
+<style>
+:root{--bg:#0b1020;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.12);--txt:#e8edf7;--mut:#93a2bd;--cy:#38e8c8;--pu:#9d7bff;--or:#ffb454;--rd:#ff6b8b}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;background:radial-gradient(1200px 700px at 15% -10%,#1b2a4a 0%,transparent 55%),radial-gradient(900px 600px at 100% 0%,#2a1b4a 0%,transparent 50%),var(--bg);color:var(--txt);min-height:100vh}
+.wrap{max-width:1480px;margin:0 auto;padding:28px 24px 60px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:.5px}h1 span{background:linear-gradient(90deg,var(--cy),var(--pu));-webkit-background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:14px}.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:999px;font-size:12px;color:var(--mut)}
+.badge b{color:var(--cy);font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.9fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.card h2{font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:8px}.card h2 i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 14px var(--cy)}
+input[type=text]{width:100%;background:#0d1428;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px 14px;font-size:15px;outline:none}input:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(56,232,200,.12)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}button{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 13px;cursor:pointer;font-size:13px}button:hover{border-color:var(--cy);color:var(--cy)}button.on{background:linear-gradient(90deg,rgba(56,232,200,.18),rgba(157,123,255,.18));border-color:var(--cy);color:#fff}
+.glyphrow{display:flex;flex-wrap:wrap;gap:12px}
+.glyphcard{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;min-width:104px}
+.glyphcard .ch{font-size:12px;color:var(--mut);margin-bottom:8px;height:16px}
+.glyphcard canvas{display:block;margin:0 auto;image-rendering:pixelated;background:#060a14;border-radius:6px}
+.labels{display:flex;justify-content:space-between;color:var(--mut);font-size:10px;margin-top:7px;gap:8px}.labels span:first-child{color:var(--cy)}.labels span:last-child{color:var(--pu)}
+.missing{color:var(--rd);font-size:10px;margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:12px}.stat .k{font-size:11px;color:var(--mut)}.stat .v{font-size:20px;font-weight:700;margin-top:3px}.stat .v.cy{color:var(--cy)}.stat .v.pu{color:var(--pu)}.stat .v.or{color:var(--or)}
+.barwrap{margin-top:16px}.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin:7px 0 12px}.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cy),var(--pu))}
+.tech{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}.tech div{border:1px solid var(--line);border-radius:11px;padding:10px;font-size:12px;color:var(--mut)}.tech b{display:block;color:var(--txt);font-size:12px;margin-bottom:3px}
+.section{margin-top:20px}.full{grid-column:1/-1}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;max-height:330px;overflow:auto;padding-right:5px}
+.gitem{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:9px;padding:6px;text-align:center;cursor:pointer}.gitem:hover{border-color:var(--cy)}.gitem canvas{display:block;margin:0 auto;image-rendering:pixelated}.gitem small{display:block;color:var(--mut);font-size:9px;margin-top:3px}
+.decom{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}.decbox{text-align:center}.decbox canvas{display:block;image-rendering:pixelated;background:#060a14;border-radius:6px}.decbox p{margin:7px 0 0;color:var(--mut);font-size:11px}
+.note{color:var(--mut);font-size:12px;line-height:1.65}.note b{color:var(--or)}
+canvas{border:1px solid rgba(255,255,255,.08)}
+.loading{color:var(--cy);font-size:13px;padding:30px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>UV-K10 Pro · <span>GB18030 字库</span>可视化</h1><div class="sub">GB18030-2022 L1 严格实现 + 原厂超集（29,259 字形） · Unifont 16×16（四周留 1px） · v3 高压缩 · 原厂对照 · 逐字拆解</div></div>
+  <div class="badges"><span class="badge">字库 <b id="bGlyphs">…</b></span><span class="badge">体积 <b id="bSize">…</b></span><span class="badge">烧写 <b>0x0A6000</b></span></div>
+</header>
+<div id="loading" class="loading">正在加载字库与字符集…</div>
+<div id="app" style="display:none">
+  <div class="grid">
+    <div class="card">
+      <h2><i></i>显示效果对照</h2>
+      <input id="text" type="text" value="龙泉垚平 上海无线电中继台 K10 Pro 2026">
+      <div class="controls">
+        <button id="btnScale" class="on">像素放大 ×4</button>
+        <button id="btnGrid" class="on">显示网格</button>
+        <button id="btnExample">示例：生僻字</button>
+      </div>
+      <div id="glyphrow" class="glyphrow"></div>
+      <p class="note" style="margin-top:14px">左侧为新字库，右侧为原厂 GB2312 字库。<b>垚</b> 是 GBK 扩展字，原厂字库无对应字位，因此显示为空。</p>
+    </div>
+    <div class="card">
+      <h2><i style="background:var(--pu);box-shadow:0 0 14px var(--pu)"></i>压缩与容量</h2>
+      <div class="stats">
+        <div class="stat"><div class="k">候选字符</div><div class="v cy" id="sCand">–</div></div>
+        <div class="stat"><div class="k">实际字形</div><div class="v pu" id="sGlyphs">–</div></div>
+        <div class="stat"><div class="k">裸字模 32B/字</div><div class="v" id="sRaw">–</div></div>
+        <div class="stat"><div class="k">压缩字模数据</div><div class="v or" id="sData">–</div></div>
+        <div class="stat"><div class="k">索引 + 偏移 + 基准</div><div class="v" id="sIndex">–</div></div>
+        <div class="stat"><div class="k">总镜像</div><div class="v cy" id="sTotal">–</div></div>
+      </div>
+      <div class="barwrap"><div class="note">字模本体压缩率</div><div class="bar"><i id="barComp" style="width:0"></i></div><div class="note" id="compText">–</div></div>
+      <div class="barwrap"><div class="note">可用 NOR 占用</div><div class="bar"><i id="barSpace" style="width:0;background:linear-gradient(90deg,var(--or),var(--rd))"></i></div><div class="note" id="spaceText">–</div></div>
+      <div class="tech">
+        <div><b>零字节掩模</b>32 bit mask，只存非零字节</div>
+        <div><b>基准差分 XOR</b>256 基准字，逐行 XOR</div>
+        <div><b>变长记录 + 偏移表</b>随机访问，无需解压全库</div>
+        <div><b>二分索引</b>4B key + u16 字形号</div>
+      </div>
+      <div style="margin-top:16px"><div class="note">记录长度分布（字节）</div><canvas id="hist" width="640" height="150" style="width:100%;height:150px;margin-top:8px"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card section">
+    <h2><i style="background:var(--or);box-shadow:0 0 14px var(--or)"></i>字形拆解</h2>
+    <div class="decom">
+      <div class="decbox"><canvas id="decBase" width="256" height="256"></canvas><p>基准字</p></div>
+      <div class="decbox"><canvas id="decDelta" width="256" height="256"></canvas><p>XOR 差分（亮=需翻转）</p></div>
+      <div class="decbox"><canvas id="decResult" width="256" height="256"></canvas><p>合成结果</p></div>
+      <div style="flex:1;min-width:240px"><p class="note" id="decInfo">点击下方字库样本查看拆解。</p></div>
+    </div>
+  </div>
+
+  <div class="card section">
+    <h2><i style="background:var(--pu);box-shadow:0 0 14px var(--pu)"></i>字符样本库（点击拆解）</h2>
+    <div id="gallery" class="gallery"></div>
+  </div>
+</div>
+</div>
+<script>
+const FONT_BASE=0x0A6000, AVAIL=0x1FF000-0x0A6000;
+let blob, dv, map, charToCode, stock, H={}, scale=4, grid=true, selected=0;
+const $=id=>document.getElementById(id);
+function u32(o){return dv.getUint32(o,true)}function u16(o){return dv.getUint16(o,true)}
+function hexbytes(h){const a=new Uint8Array(h.length/2);for(let i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a}
+function keyOf(codeHex){const b=hexbytes(codeHex);return [b[0],b[1],b[2]||0,b[3]||0]}
+function keyOfChar(ch){const cp=ch.codePointAt(0);if(cp<0x80)return [cp,0,0,0];const h=charToCode.get(cp);return h?keyOf(h):null}
+function glyphIndex(key){let lo=0,hi=H.glyphs;while(lo<hi){const mid=(lo+hi)>>1,o=H.indexOff+mid*H.indexStride;let c=0;for(let i=0;i<4;i++){const d=dv.getUint8(o+i)-key[i];if(d!==0){c=d;break}}if(c===0)return H.version>=2?mid:u16(o+4);if(c<0)lo=mid+1;else hi=mid}return -1}
+function glyphOffset(idx){if(H.version>=3){const ck=Math.floor(idx/H.ckptInterval);let off=u32(H.ckptOff+ck*4);const start=ck*H.ckptInterval;for(let i=start;i<idx;i++)off+=dv.getUint8(H.offsetOff+i);return off}return u32(H.offsetOff+idx*4)}
+function decodeRecord(idx,depth=0){const off=glyphOffset(idx),base=u16(H.dataOff+off),mask=u32(H.dataOff+off+2);const bytes=new Uint8Array(32);let p=H.dataOff+off+6,n=0;for(let i=0;i<32;i++){if(mask&(1<<i)){bytes[i]=dv.getUint8(p++);n++}}const rows=[];for(let j=0;j<16;j++)rows.push(bytes[2*j]|(bytes[2*j+1]<<8));if(base!==0xffff&&depth<2){const bi=u16(H.baseOff+base*2);const br=decodeRecord(bi,depth+1).rows;for(let j=0;j<16;j++)rows[j]^=br[j]}return {rows,base,mask,bytes,off,n}}
+function glyph32(idx){const r=decodeRecord(idx).rows,o=new Uint8Array(32);for(let j=0;j<16;j++){o[j]=r[j]&255;o[16+j]=r[j]>>8}return o}
+function stockGlyph(key){const b=key[0],c=key[1],rows=new Array(16).fill(0);if(b<0x80){if(c||b<0x21||b>0x7e)return null;const g=stock.subarray(6*(b-33),6*(b-32));for(let x=0;x<6;x++)for(let y=0;y<8;y++)if(g[x]&(1<<y))rows[y+3]|=(1<<x);return rows}if(b>=0xa1&&b<=0xf7&&c>=0xa1&&c<=0xfe){const o=(0x56C00-0x56300)+32*(94*(b-0xa1)+c-0xa1);if(o+32>stock.length)return null;const g=stock.subarray(o,o+32);for(let x=0;x<16;x++){const w=g[x]|(g[16+x]<<8);for(let y=0;y<16;y++)if(w&(1<<y))rows[y]|=(1<<x)}return rows}return null}
+function rowsFrom32(o){const r=[];for(let j=0;j<16;j++)r.push(o[j]|(o[16+j]<<8));return r}
+function drawRows(canvas,rows,s,showGrid,color){const ctx=canvas.getContext('2d');const w=16*s,h=16*s;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}ctx.clearRect(0,0,w,h);ctx.fillStyle='#060a14';ctx.fillRect(0,0,w,h);ctx.fillStyle=color||'#38e8c8';for(let y=0;y<16;y++)for(let x=0;x<16;x++)if(rows[y]&(1<<x))ctx.fillRect(x*s,y*s,s- (showGrid?1:0),s-(showGrid?1:0));if(showGrid){ctx.strokeStyle='rgba(255,255,255,.055)';ctx.lineWidth=1;for(let i=0;i<=16;i++){ctx.beginPath();ctx.moveTo(i*s+.5,0);ctx.lineTo(i*s+.5,h);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*s+.5);ctx.lineTo(w,i*s+.5);ctx.stroke()}}}
+function fmt(n){return n.toLocaleString('zh-CN')}
+function renderText(){const row=$('glyphrow');row.innerHTML='';const text=$('text').value||' ';for(const ch of Array.from(text)){const key=keyOfChar(ch),card=document.createElement('div');card.className='glyphcard';const label=document.createElement('div');label.className='ch';label.textContent=ch===' '?'␠':ch;card.appendChild(label);const c1=document.createElement('canvas'),c2=document.createElement('canvas');let gi=-1,sr=null;if(key){gi=glyphIndex(key);sr=stockGlyph(key)}if(gi>=0)drawRows(c1,rowsFrom32(glyph32(gi)),scale,grid,'#38e8c8');else{c1.width=16*scale;c1.height=16*scale;const x=c1.getContext('2d');x.fillStyle='#060a14';x.fillRect(0,0,c1.width,c1.height);x.fillStyle='#ff6b8b';x.font='11px sans-serif';x.fillText('无',4,16)}if(sr)drawRows(c2,sr,scale,grid,'#9d7bff');else{c2.width=16*scale;c2.height=16*scale;const x=c2.getContext('2d');x.fillStyle='#060a14';x.fillRect(0,0,c2.width,c2.height)}card.append(c1,c2);const lab=document.createElement('div');lab.className='labels';lab.innerHTML='<span>新字库</span><span>原厂</span>';card.appendChild(lab);if(!sr){const m=document.createElement('div');m.className='missing';m.textContent='原厂无字位';card.appendChild(m)}card.onclick=()=>{if(gi>=0){selected=gi;showDecomposition(gi)}};row.appendChild(card)}}
+function showDecomposition(idx){const rec=decodeRecord(idx);const baseRows=rec.base===0xffff?new Array(16).fill(0):rowsFrom32(glyph32(u16(H.baseOff+rec.base*2)));const delta=rec.rows.map((v,i)=>v^baseRows[i]);drawRows($('decBase'),baseRows,16,false,'#38e8c8');drawRows($('decDelta'),delta,16,false,'#ffb454');drawRows($('decResult'),rec.rows,16,false,'#9d7bff');$('decInfo').innerHTML=`字形号 <b>${idx}</b> · 基准 <b>${rec.base===0xffff?'绝对字形':rec.base}</b> · 非零字节 <b>${rec.n}/32</b> · 记录长度 <b>${6+rec.n} B</b><br>先按 byte_mask 还原 16 行字，再与基准字 XOR 得到最终点阵。`}
+function histogram(){const lens=[];if(H.version>=3){for(let i=0;i<H.glyphs;i++)lens.push(dv.getUint8(H.offsetOff+i))}else{for(let i=0;i<H.glyphs-1;i++)lens.push(u32(H.offsetOff+(i+1)*4)-u32(H.offsetOff+i*4));lens.push(H.dataLen-u32(H.offsetOff+(H.glyphs-1)*4))}const max=Math.max(...lens),bins=new Array(max+1).fill(0);lens.forEach(v=>bins[v]++);const cv=$('hist'),ctx=cv.getContext('2d'),w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,.03)';ctx.fillRect(0,0,w,h);const pad=28,bw=(w-pad*2)/(max+1),mx=Math.max(...bins);ctx.fillStyle='#38e8c8';for(let i=0;i<=max;i++){const bh=(bins[i]/mx)*(h-40);ctx.fillRect(pad+i*bw,h-20-bh,Math.max(1,bw-1),bh)}ctx.fillStyle='#93a2bd';ctx.font='11px sans-serif';ctx.fillText('0',pad,h-5);ctx.fillText(max+' B',w-45,h-5);ctx.fillText('平均 '+(lens.reduce((a,b)=>a+b,0)/lens.length).toFixed(1)+' B',8,14)}
+function gallery(){const g=$('gallery');const step=Math.floor(map.length/160);for(let i=0;i<map.length&&g.children.length<160;i+=step){const cp=map[i][0],key=keyOf(map[i][1]),gi=glyphIndex(key);if(gi<0)continue;const d=document.createElement('div');d.className='gitem';const cv=document.createElement('canvas');drawRows(cv,rowsFrom32(glyph32(gi)),2,false,'#38e8c8');d.appendChild(cv);const s=document.createElement('small');s.textContent=String.fromCodePoint(cp);d.appendChild(s);d.onclick=()=>{selected=gi;showDecomposition(gi);$('text').value=String.fromCodePoint(cp);renderText()};g.appendChild(d)}}
+async function init(){const [bf,mf,sf]=await Promise.all([fetch('gb18030_l1_font.bin').then(r=>r.arrayBuffer()),fetch('charset_map.json').then(r=>r.json()),fetch('stock_font.bin').then(r=>r.arrayBuffer())]);blob=new Uint8Array(bf);dv=new DataView(bf);map=mf;stock=new Uint8Array(sf);charToCode=new Map(map.map(x=>[x[0],x[1]]));H={version:u32(8),candidates:u32(12),glyphs:u32(16),indexOff:u32(20),dataOff:u32(24),baseCount:u32(28),fontBase:u32(32),dataLen:u32(44),baseOff:u32(52),offsetOff:u32(56),indexStride:u32(8)>=2?u32(60):6,ckptOff:u32(8)>=3?u32(64):0,ckptInterval:u32(8)>=3?u32(68):128};const raw=H.glyphs*32,idxAll=H.dataOff-H.baseOff,total=blob.length;$('bGlyphs').textContent=fmt(H.glyphs);$('bSize').textContent=(total/1024).toFixed(1)+' KiB';$('sCand').textContent=fmt(H.candidates);$('sGlyphs').textContent=fmt(H.glyphs);$('sRaw').textContent=(raw/1024).toFixed(1)+' KiB';$('sData').textContent=(H.dataLen/1024).toFixed(1)+' KiB';$('sIndex').textContent=(idxAll/1024).toFixed(1)+' KiB';$('sTotal').textContent=(total/1024).toFixed(1)+' KiB';$('barComp').style.width=(100*(1-H.dataLen/raw)).toFixed(1)+'%';$('compText').textContent=`字模本体压缩 ${(100*(1-H.dataLen/raw)).toFixed(1)}%，但随机索引占 ${(idxAll/1024).toFixed(1)} KiB，整包比裸字模大 ${(100*(total/raw-1)).toFixed(1)}%`;const used=total/AVAIL*100;$('barSpace').style.width=used.toFixed(1)+'%';$('spaceText').textContent=`占用 0x0A6000–0x${(FONT_BASE+total).toString(16).toUpperCase()}，剩余 ${((AVAIL-total)/1024).toFixed(1)} KiB`;histogram();renderText();gallery();showDecomposition(0);$('loading').style.display='none';$('app').style.display='block'}
+$('text').addEventListener('input',renderText);$('btnScale').onclick=()=>{scale=scale===4?6:4;$('btnScale').textContent='像素放大 ×'+scale;renderText()};$('btnGrid').onclick=()=>{grid=!grid;$('btnGrid').classList.toggle('on',grid);renderText()};$('btnExample').onclick=()=>{$('text').value='㐀䶮龘靐 垚 麤';renderText()};init().catch(e=>{$('loading').textContent='加载失败：'+e.message});
+</script>
+</body>
+</html>
