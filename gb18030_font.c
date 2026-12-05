@@ -1,7 +1,7 @@
 #include <stdint.h>
 #include <string.h>
 
-#define GB_FONT_BASE 0x0A6000u
+#define GB_FONT_BASE 0x0D7000u
 #define GB_INDEX_STRIDE 6u
 
 extern void nor_read(uint32_t addr, uint8_t *dst, uint32_t len);

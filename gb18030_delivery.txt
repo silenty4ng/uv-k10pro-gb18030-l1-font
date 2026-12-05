@@ -15,9 +15,9 @@ GB18030-2022 L1 严格实现 + 原厂超集字库 交付说明
 
 输出文件: gb18030_l1_font.bin
 大小: 765,156 B = 747.2 KiB
-烧写地址: 0x0A6000
-结束地址: 0x160CE4（不含）
-可用区上限: 0x1FF000，安全余量 647,964 B
+烧写地址: 0x0D7000
+结束地址: 0x191CE4（不含）
+可用区上限: 0x1FF000，安全余量 447,260 B
 禁止覆盖: 0x1FF000-0x1FF067（启动读取 104 B）
 
 二、二进制格式（版本 3）
@@ -25,7 +25,7 @@ GB18030-2022 L1 严格实现 + 原厂超集字库 交付说明
 头 80 B（前 64B 与 v2 兼容）:
   +0x00 magic "GB18030F"
   +0x08 version=3, candidates=28572, glyphs=29259, index_off, data_off, base_count=4096
-  +0x20 font_base=0x0A6000
+  +0x20 font_base=0x0D7000
   +0x24 ink_w=16, ink_h=16
   +0x28 off_x=0, off_y=0
   +0x2C data_len

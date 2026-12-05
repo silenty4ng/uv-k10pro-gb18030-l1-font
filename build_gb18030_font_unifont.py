@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 CHARTXT = sys.argv[1]
 OUT = sys.argv[2]
 UNIFONT = sys.argv[3]
-FONT_BASE = 0x0A6000
+FONT_BASE = 0x0D7000
 BASE_COUNT = 4096
 INK_W, INK_H = 16, 16
 OFF_X, OFF_Y = 0, 0
@@ -279,5 +279,5 @@ struct.pack_into('<I', header, 68, CKPT_INTERVAL)
 blob = bytes(header) + base_table + lengths + checkpoints + index + data
 Path(OUT).write_bytes(blob)
 print(f'blob={len(blob)} bytes ({len(blob)/1024:.1f} KiB), index={len(index)}, data={len(data)}, len_table={len(lengths)}, ckpt={len(checkpoints)}', flush=True)
-print(f'fit in 0x0A6000-0x1FEFFF: {len(blob) <= 0x1FF000-0x0A6000}', flush=True)
+print(f'fit in 0x0D7000-0x1FEFFF: {len(blob) <= 0x1FF000-0x0D7000}', flush=True)
 print(f'elapsed {time.time()-t0:.1f}s', flush=True)

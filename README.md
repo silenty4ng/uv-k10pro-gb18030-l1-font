@@ -48,9 +48,9 @@ python check_superset2.py
 
 ## 烧写
 
-- 起始地址：`0x0A6000`
-- 结束地址：`0x160CE4`（不含）
-- 可用区上限：`0x1FF000`，剩余 647,964 B
+- 起始地址：`0x0D7000`
+- 结束地址：`0x191CE4`（不含）
+- 可用区上限：`0x1FF000`，剩余 447,260 B
 - 禁止覆盖 `0x1FF000–0x1FF067`（启动读取区）
 
 ## 二进制格式（v3）
@@ -61,7 +61,7 @@ python check_superset2.py
 +0x00  magic "GB18030F"
 +0x08  version=3, candidates=28572, glyphs=29259,
        index_off, data_off, base_count=4096
-+0x20  font_base=0x0A6000, ink_w=16, ink_h=16, off_x=0, off_y=0
++0x20  font_base=0x0D7000, ink_w=16, ink_h=16, off_x=0, off_y=0
 +0x2C  data_len
 +0x34  base_off
 +0x38  offset_off   → 长度表（1B/字）
